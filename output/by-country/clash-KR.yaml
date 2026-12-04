@@ -13,44 +13,49 @@ proxies:
   alterId: 0
   cipher: auto
 - name: 🇰🇷 韩国 (South Korea) 02 - xiaohe
-  server: 146.56.112.110
-  port: 8888
-  udp: true
-  type: vmess
-  uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
-  alterId: 0
-  cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 03 - xiaohe
   server: 49.254.204.133
   port: 1774
   udp: true
   type: ss
   cipher: aes-256-cfb
   password: 1234!@#$
-- name: 🇰🇷 韩国 (South Korea) 04 - xiaohe
-  server: 152.70.237.123
-  port: 2053
+- name: 🇰🇷 韩国 (South Korea) 03 - xiaohe
+  server: 49.254.204.134
+  port: 1774
   udp: true
-  type: hysteria2
-  password: maintell
-  sni: 'off'
-  skip-cert-verify: true
+  type: ss
+  cipher: aes-256-cfb
+  password: 1234!@#$
+- name: 🇰🇷 韩国 (South Korea) 04 - xiaohe
+  server: 132.145.80.230
+  port: 80
+  udp: true
+  type: vmess
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 'null'
 - name: 🇰🇷 韩国 (South Korea) 05 - xiaohe
   server: 132.226.226.189
   port: 50160
   udp: true
   type: hysteria2
   password: 1671a252e2a97dc2bda4e515475931da
-  sni: 132.226.226.189
+  sni: www.bing.com
   skip-cert-verify: true
 - name: 🇰🇷 韩国 (South Korea) 06 - xiaohe
-  server: 152.67.200.82
-  port: 50160
+  server: 152.69.226.63
+  port: 25555
   udp: true
-  type: hysteria2
-  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-  sni: google.com
-  skip-cert-verify: true
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  network: ws
+  ws-opts:
+    path: /
 - name: 🇰🇷 韩国 (South Korea) 07 - xiaohe
   server: 151.245.106.49
   port: 2053
@@ -62,57 +67,36 @@ proxies:
     public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
     short-id: c78cf8492031bfb0
   servername: www.cloudflare.com
-  client-fingerprint: edge
+  client-fingerprint: ios
 - name: 🇰🇷 韩国 (South Korea) 08 - xiaohe
-  server: 150-230-252-217.liao.kdns.fr
+  server: 140.238.2.250
+  port: 443
+  udp: true
+  type: vmess
+  uuid: 41a7089a-040b-4538-8b8d-010902405bde
+  alterId: 0
+  cipher: auto
+- name: 🇰🇷 韩国 (South Korea) 09 - xiaohe
+  server: 152.67.200.82
   port: 50160
   udp: true
   type: hysteria2
-  password: 9cfc9458e48c028ec03ff86ebc71c744
-  sni: 127.0.0.1
+  password: 3d7634af8cb2c6cb4bac1c0efad8b43d
+  sni: 152-67-200-82.liao.kdns.fr
   skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 09 - xiaohe
-  server: 140.245.78.119
-  port: 8443
-  udp: true
-  type: vless
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-  tls: true
-  servername: senflarelink-node-4ov84o.pages.dev
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /flow=
-    headers:
-      Host: senflarelink-node-4ov84o.pages.dev
 - name: 🇰🇷 韩国 (South Korea) 10 - xiaohe
-  server: select-kr.ddnskunlun.com
-  port: 9061
-  udp: true
-  type: vmess
-  uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
-  alterId: 0
-  cipher: auto
-- name: 🇰🇷 韩国 (South Korea) 11 (家宽) - xiaohe
-  server: ddrr1.tube-cat.com
-  port: 32896
-  udp: true
-  type: trojan
-  password: d7563108-615c-4338-a7bd-77f359869a4a
-  sni: r.kr2.cat.bilibili.com
-  skip-cert-verify: true
-- name: 🇰🇷 韩国 (South Korea) 12 - xiaohe
-  server: 152.69.226.63
-  port: 25555
+  server: 8.220.198.29
+  port: 443
   udp: true
   type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 152.69.226.63
+  uuid: 91d2a8f3-6eb0-4b6a-a8f7-0beabcf06fb7
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: 8hnBOcqsETW6u3TchfqlE0Y7wZ002v60fPlFM1qrww4
+    short-id: ad9e6079
+  servername: www.cloudflare.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: PROXIES
   type: select
@@ -128,8 +112,6 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 08 - xiaohe
   - 🇰🇷 韩国 (South Korea) 09 - xiaohe
   - 🇰🇷 韩国 (South Korea) 10 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 11 (家宽) - xiaohe
-  - 🇰🇷 韩国 (South Korea) 12 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -145,7 +127,5 @@ proxy-groups:
   - 🇰🇷 韩国 (South Korea) 08 - xiaohe
   - 🇰🇷 韩国 (South Korea) 09 - xiaohe
   - 🇰🇷 韩国 (South Korea) 10 - xiaohe
-  - 🇰🇷 韩国 (South Korea) 11 (家宽) - xiaohe
-  - 🇰🇷 韩国 (South Korea) 12 - xiaohe
 rules:
 - MATCH,PROXIES

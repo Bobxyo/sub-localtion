@@ -1,0 +1,47 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+proxies:
+- name: 🇨🇾 塞浦路斯 (Cyprus) 01 - xiaohe
+  server: 6a51dft.fi15.nodegate.club
+  port: 443
+  udp: true
+  type: vless
+  uuid: 7789434d-eaf7-46f6-9105-0875980204b6
+  flow: xtls-rprx-vision
+  tls: true
+  reality-opts:
+    public-key: MyAn98YQU4hrxxDWZfdmgqlpidVHSdkPPqNME6sIeFE
+    short-id: 6a4db4376b11b723
+  servername: 6a51dft.fi15.nodegate.club
+  client-fingerprint: firefox
+- name: 🇨🇾 塞浦路斯 (Cyprus) 02 - xiaohe
+  server: 330310t.fi6.hopnode.icu
+  port: 443
+  udp: true
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  reality-opts:
+    public-key: yb8uj_f55e-2aAYi2AIq6n7aWIZlQftDt5V1UE4z1h0
+    short-id: 212ebc3cf1306194
+  servername: 330310t.fi6.hopnode.icu
+  client-fingerprint: firefox
+proxy-groups:
+- name: PROXIES
+  type: select
+  proxies:
+  - AUTO
+  - 🇨🇾 塞浦路斯 (Cyprus) 01 - xiaohe
+  - 🇨🇾 塞浦路斯 (Cyprus) 02 - xiaohe
+- name: AUTO
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  proxies:
+  - 🇨🇾 塞浦路斯 (Cyprus) 01 - xiaohe
+  - 🇨🇾 塞浦路斯 (Cyprus) 02 - xiaohe
+rules:
+- MATCH,PROXIES
