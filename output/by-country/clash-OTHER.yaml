@@ -5,7 +5,7 @@ mode: rule
 log-level: info
 proxies:
 - name: 🌐 其他地区 (Other) 01 - xiaohe
-  server: 104.17.210.74
+  server: 104.21.0.87
   port: 443
   udp: true
   type: vless
@@ -13,14 +13,14 @@ proxies:
   tls: true
   servername: jp3.yohototo.top
   skip-cert-verify: false
-  client-fingerprint: edge
+  client-fingerprint: android
   network: ws
   ws-opts:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
 - name: 🌐 其他地区 (Other) 02 - xiaohe
-  server: 104.17.210.74
+  server: 104.21.0.87
   port: 443
   udp: true
   type: vless
@@ -34,7 +34,7 @@ proxies:
     headers:
       Host: jp3.yohototo.top
 - name: 🌐 其他地区 (Other) 03 - xiaohe
-  server: 172.64.229.21
+  server: 104.24.0.1
   port: 443
   udp: true
   type: vmess
@@ -50,7 +50,7 @@ proxies:
     headers:
       Host: vmess.lbw666.dpdns.org
 - name: 🌐 其他地区 (Other) 04 - xiaohe
-  server: 104.21.0.1
+  server: 172.67.187.145
   port: 80
   udp: true
   type: vmess
@@ -63,7 +63,7 @@ proxies:
     headers:
       Host: vmess.lbw666.dpdns.org
 - name: 🌐 其他地区 (Other) 05 - xiaohe
-  server: 104.21.0.1
+  server: 188.114.99.137
   port: 80
   udp: true
   type: vmess
@@ -76,26 +76,16 @@ proxies:
     headers:
       Host: vmess.lbw666.dpdns.org
 - name: 🌐 其他地区 (Other) 06 - xiaohe
-  server: 104.21.0.1
-  port: 80
+  server: cf.0sm.com
+  port: 443
   udp: true
   type: vmess
   uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
   alterId: 0
   cipher: auto
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: 🌐 其他地区 (Other) 07 - xiaohe
-  server: 172.67.187.145
-  port: 80
-  udp: true
-  type: vmess
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: false
   network: ws
   ws-opts:
     path: /ws
@@ -112,7 +102,6 @@ proxy-groups:
   - 🌐 其他地区 (Other) 04 - xiaohe
   - 🌐 其他地区 (Other) 05 - xiaohe
   - 🌐 其他地区 (Other) 06 - xiaohe
-  - 🌐 其他地区 (Other) 07 - xiaohe
 - name: AUTO
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -124,6 +113,5 @@ proxy-groups:
   - 🌐 其他地区 (Other) 04 - xiaohe
   - 🌐 其他地区 (Other) 05 - xiaohe
   - 🌐 其他地区 (Other) 06 - xiaohe
-  - 🌐 其他地区 (Other) 07 - xiaohe
 rules:
 - MATCH,PROXIES
